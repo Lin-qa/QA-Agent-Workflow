@@ -2,17 +2,19 @@
 
 **基于 Codex Skills 与多 Agent 协作的 AI 测试工作流**
 
-[代码分析与修复回归](docs/reports/code-review.md) · [网页测试报告](docs/reports/task-filter.md) · [多 Agent 复核模板](skills/qa-cycle/references/cross-review.md) · [项目接入指南](docs/usage.md)
-
-[![代码分析与交叉复核案例，列表只选中一条记录，批量操作为什么处理了两条](docs/reports/images/code-analysis.png)](docs/reports/code-review.md)
-
-[查看复核证据与修复前后对照](docs/reports/code-review.md#从静态发现到缺陷复现) · [下载代码分析报告](https://github.com/Lin-qa/QA-Agent-Workflow/raw/refs/heads/main/docs/reports/code-review.html)
+[网页测试报告](docs/reports/task-filter.md) · [代码分析与修复回归](docs/reports/code-review.md) · [多 Agent 复核模板](skills/qa-cycle/references/cross-review.md) · [项目接入指南](docs/usage.md)
 
 ## 网页功能测试报告
 
 [查看用例与缺陷截图](docs/reports/task-filter.md) · [阅读完整报告](docs/reports/task-filter.md#验收范围) · [下载离线 HTML](https://github.com/Lin-qa/QA-Agent-Workflow/raw/refs/heads/main/docs/reports/task-filter.html)
 
 [![报告首页与验收范围，11 项已判定，8 项通过，3 项失败](docs/reports/images/task-filter-overview.png)](https://raw.githubusercontent.com/Lin-qa/QA-Agent-Workflow/main/docs/reports/images/task-filter-overview.png)
+
+## 代码分析与交叉复核案例
+
+[查看复核证据与修复前后对照](docs/reports/code-review.md#从静态发现到缺陷复现) · [下载代码分析报告](https://github.com/Lin-qa/QA-Agent-Workflow/raw/refs/heads/main/docs/reports/code-review.html)
+
+[![代码分析与交叉复核案例，列表只选中一条记录，批量操作为什么处理了两条](docs/reports/images/code-analysis.png)](docs/reports/code-review.md)
 
 ## 核心能力
 
