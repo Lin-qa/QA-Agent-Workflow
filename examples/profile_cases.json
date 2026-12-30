@@ -1,0 +1,5 @@
+[
+  {"id":"C01","rule":"R1","sample":"U1","input":"小雨","status":200,"expected":"小雨"},
+  {"id":"C02","rule":"R1","sample":"U2","input":"  小雨  ","status":200,"expected":"小雨"},
+  {"id":"C03","rule":"R2","sample":"U3","input":"   ","status":422,"expected":"初始值"}
+]

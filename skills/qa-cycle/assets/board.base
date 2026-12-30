@@ -1,0 +1,28 @@
+filters:
+  and:
+    - file.inFolder("requirements")
+    - file.path.endsWith("/STATUS.md")
+views:
+  - type: table
+    name: 待接手
+    filters:
+      and:
+        - '接续状态 != "已归档"'
+        - '接续状态 != "历史参考"'
+    order:
+      - 需求编号
+      - 环境
+      - 轮次
+      - 对象
+      - 核对日期
+      - 下一步
+  - type: table
+    name: 按环境
+    groupBy:
+      property: 环境
+      direction: ASC
+    order:
+      - 需求编号
+      - 接续状态
+      - 下一步
+      - 证据
