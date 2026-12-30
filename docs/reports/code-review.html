@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>代码分析与交叉复核 · 批量操作范围偏差</title>
+<style>
+:root{font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#182f41;background:#eff3f7;--dark:#102d43;--jade:#096551;--blue:#26679d;--muted:#50687a;--line:#dae4ec}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,pre{margin:0}
+main{max-width:1100px;margin:0 auto;padding:20px}
+article{border-radius:15px;background:white;overflow:hidden;border:1px solid var(--line)}
+article+article{margin-top:20px}
+header{color:white;background:var(--dark);padding:23px 32px 24px}
+.topline,.section-title,.path-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.topline{color:#a1e4d6;font-size:14px;letter-spacing:1px;font-weight:600}
+.topline span+span{color:#c7dae8;letter-spacing:0;font-weight:400}
+h1{font-size:30px;line-height:1.35;letter-spacing:.25px;margin:12px 0 6px}
+header p{color:#daebf3;font-size:16px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;padding:16px 33px;background:#f5f9fc;border-bottom:1px solid var(--line)}
+.flow div{display:flex;flex-direction:column}
+.flow strong{font-size:25px;line-height:1.3;color:var(--dark);font-variant-numeric:tabular-nums}
+.flow small{font-size:14px;color:var(--muted);margin-top:3px}
+.flow span{margin:0 30px 0 8px;color:#7691a9;font-size:21px}
+.flow div:last-child strong{color:var(--jade)}
+.pad{padding:22px 32px 25px}
+h2{font-size:20px;line-height:1.5;letter-spacing:.3px}
+.section-title small{font-size:13px;color:var(--muted)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:14px 0 16px}
+.path{border-radius:9px;overflow:hidden;border:1px solid #cfdfeb}
+.path-title{background:#f0f6fb;padding:10px 15px;font-size:16px;color:#21567e;font-weight:650}
+.path-title b{font-size:14px}
+pre{padding:13px 15px;color:#172e45;font:15px/1.8 ui-monospace,"SFMono-Regular",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+code{font:inherit}
+pre span{display:block;margin:0 -15px;padding:0 15px;background:#e4f5ef;color:#035e49;font-weight:600}
+.wrong{border-color:#efd5cb}
+.wrong .path-title,.wrong pre span{color:#a73e28;background:#fff1ec}
+.result{border-left:4px solid #1c8a78;background:#edf8f5;padding:12px 16px;color:#174a45;font-size:15px}
+.result b{color:var(--jade);margin-right:10px}
+.small{font-size:14px;color:var(--muted);margin-top:13px}
+#review h2{margin-bottom:10px}
+#review h2:not(:first-child){margin-top:21px}
+#review h2 span{font-size:14px;font-weight:500;color:var(--muted);margin-left:10px}
+.lead{color:#2f607d;font-size:14px;font-weight:650;letter-spacing:.5px;margin-bottom:7px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #e0e9ee}
+th{background:#edf3f8;color:#335269;font-size:14px}
+td:first-child,th:first-child{white-space:nowrap;font-weight:600}
+td.ok{color:var(--jade);font-weight:600;white-space:nowrap}
+td.warn{color:#aa412b;font-weight:600;white-space:nowrap}
+#review .result{margin-top:17px}
+.scroll{overflow:auto}
+footer{font-size:13px;color:var(--muted);margin:17px 0 2px}
+@media(max-width:850px){
+.flow{grid-template-columns:1fr 1fr;gap:15px}.flow span{display:none}.compare{grid-template-columns:1fr}
+.pad,header,.flow{padding:18px}h1{font-size:24px}.flow strong{font-size:21px}main{padding:10px}
+table{min-width:590px}pre{font-size:13px}
+}
+@media print{
+@page{size:A4 landscape;margin:10mm}
+main{max-width:none;padding:0}article{break-inside:avoid}article+article{break-before:page;margin-top:0}body{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:white}footer{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<article id="analysis">
+<header>
+<div class="topline"><span>QA 工程实践　 /　 代码分析与交叉复核</span><span>脱敏案例　·　修复回归通过</span></div>
+<h1>列表只选中一条，为什么批量操作处理了两条？</h1>
+<p>列表查询会解析用户选中的编号，批量操作遗漏了这一步，导致处理范围扩大。</p>
+</header>
+<div class="flow">
+<div><strong>3 个 Agent</strong><small>独立审查同一范围</small></div><span>→</span>
+<div><strong>另 3 个 Agent</strong><small>逐项交叉复核</small></div><span>→</span>
+<div><strong>43 条意见</strong><small>至少两票确认</small></div><span>→</span>
+<div><strong>19 类风险</strong><small>按触发条件归并</small></div>
+</div>
+<div class="pad">
+<div class="section-title"><h2>同一筛选条件下的两条代码路径</h2><small>按原分析重写的伪代码 · 非项目源码</small></div>
+<div class="compare">
+<div class="path">
+<div class="path-title">列表查询<b>只返回 A</b></div>
+<pre><code>scope = current_scope()
+<span>key = resolve(selected_id)</span>rows = select(scope, key)
+show(rows)                         # A</code></pre>
+</div>
+<div class="path wrong">
+<div class="path-title">批量操作 · 修复前<b>多处理了 B</b></div>
+<pre><code>scope = current_scope()
+<span># 缺少所选编号对应的筛选条件</span>rows = select(scope)
+process(rows)                      # A, B</code></pre>
+</div>
+</div>
+<p class="result"><b>实测结论</b>保持其他条件不变，只选择 A。修复前 B 也被处理。修复后仅目标记录产生回执，对照记录无新增，再次提交也没有重复处理。</p>
+<p class="small">43 条意见和 19 类风险来自整轮静态审查。本例只展示其中一类风险，缺陷判定以实测结果为准。</p>
+</div>
+</article>
+<article id="review">
+<div class="pad">
+<p class="lead">复核记录　 /　 筛选范围偏差</p>
+<h2>独立意见如何转成验证条件</h2>
+<div class="scroll"><table>
+<thead><tr><th>核查环节</th><th>证据摘要</th><th>验证动作</th></tr></thead>
+<tbody>
+<tr><td>入口对照</td><td>列表查询先解析所选编号，再按匹配值查询。</td><td>先确认页面仅显示目标记录。</td></tr>
+<tr><td>参数传递</td><td>批量入口未沿用相同的筛选条件，取数范围可能扩大。</td><td>增加一条其他条件相同的对照记录。</td></tr>
+<tr><td>结果核对</td><td>页面结果和后台实际处理的记录可能不同。</td><td>分别回查目标和对照记录的状态及回执。</td></tr>
+</tbody>
+</table></div>
+<p class="small">同类意见合并前，三条相关候选均获三名复核者确认。上表按证据归纳，保留核查方法，不引用原始对话。</p>
+<h2>修复前后对照<span>复测使用同条件的新样本</span></h2>
+<div class="scroll"><table>
+<thead><tr><th>轮次</th><th>目标记录</th><th>对照记录</th><th>判定</th></tr></thead>
+<tbody>
+<tr><td>首测</td><td>页面仅显示目标记录，提交后已处理。</td><td>未被选择，状态却也变为已处理。</td><td class="warn">失败</td></tr>
+<tr><td>修复后</td><td>目标记录的两类预期回执各收到一条。</td><td>两类回执均未新增，状态仍为未处理。</td><td class="ok">通过</td></tr>
+<tr><td>重复提交</td><td>请求编号变化，累计回执数量不变。</td><td>回执仍为空。</td><td class="ok">通过</td></tr>
+</tbody>
+</table></div>
+<p class="result"><b>回归断言</b>分别验证目标记录已处理、未选记录未变化、重复提交无新增回执。每一项都按业务编号核对。</p>
+<p class="small">结论限于本轮已验证的路径。修复结果来自页面和接收端回查，未独立核实部署提交号。伪代码展示修复前的逻辑差异。</p>
+</div>
+</article>
+<footer>脱敏公开版 · 保留原审查统计与实测结论。业务对象使用代号，移除内部系统名称、接口、源码位置及原始回执。</footer>
+</main>
+</body>
+</html>
