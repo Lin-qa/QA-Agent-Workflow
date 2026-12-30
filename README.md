@@ -10,6 +10,10 @@
 
 [![报告首页与验收范围，11 项已判定，8 项通过，3 项失败](docs/reports/images/task-filter-overview.png)](https://raw.githubusercontent.com/Lin-qa/QA-Agent-Workflow/main/docs/reports/images/task-filter-overview.png)
 
+## 缺陷复现与复测建议
+
+[![缺陷 B03，跨页跳转丢失筛选条件的复现步骤、预期与实际结果、复测建议](docs/reports/images/task-filter-defect.png)](https://raw.githubusercontent.com/Lin-qa/QA-Agent-Workflow/main/docs/reports/images/task-filter-defect.png)
+
 ## 代码分析与交叉复核案例
 
 [查看复核证据与修复前后对照](docs/reports/code-review.md#从静态发现到缺陷复现) · [下载代码分析报告](https://github.com/Lin-qa/QA-Agent-Workflow/raw/refs/heads/main/docs/reports/code-review.html)
