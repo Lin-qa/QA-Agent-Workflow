@@ -1,0 +1,8 @@
+[
+  {"id":"S01","group":"安静","reference":"明天上午九点开门","transcript":"明天上午九点开门。"},
+  {"id":"S02","group":"安静","reference":"请借两本书","transcript":"请借三本书"},
+  {"id":"S03","group":"大厅","reference":"预约周六的讲座","transcript":"预约周六讲座"},
+  {"id":"S04","group":"大厅","reference":"查询借阅记录","transcript":""},
+  {"id":"S05","group":"大厅","reference":"借书证在哪里办","transcript":"借书证在哪里办理"},
+  {"id":"S06","group":"安静","reference":"查找历史图书","transcript":"查找历史图书"}
+]
