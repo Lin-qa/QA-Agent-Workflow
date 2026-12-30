@@ -1,14 +1,28 @@
 # 任务列表筛选与跨页跳转 · 测试报告
 
+[下载离线 HTML](https://github.com/Lin-qa/QA-Agent-Workflow/raw/refs/heads/main/docs/reports/task-filter.html) · [阅读文字版](#验收范围) · [返回项目首页](../../README.md)
+
+以下为脱敏 HTML 报告截图，点击图片可查看原尺寸。
+
+[![报告首页与验收范围，11 项已判定，8 项通过，3 项失败](images/task-filter-overview.png)](https://raw.githubusercontent.com/Lin-qa/QA-Agent-Workflow/main/docs/reports/images/task-filter-overview.png)
+
+## 用例执行明细
+
+[![全部 11 项用例的操作、预期、实测结果和关联缺陷](images/task-filter-cases.png)](https://raw.githubusercontent.com/Lin-qa/QA-Agent-Workflow/main/docs/reports/images/task-filter-cases.png)
+
+## 缺陷详情示例
+
+用例 T11 从数据集进入任务列表，预期只显示一条关联任务。页面丢失了来源条件，再次查询时多出了五条记录。
+
+[![缺陷 B03，跨页跳转丢失筛选条件的复现步骤、预期与实际结果、复测建议](images/task-filter-defect.png)](https://raw.githubusercontent.com/Lin-qa/QA-Agent-Workflow/main/docs/reports/images/task-filter-defect.png)
+
+## 验收范围
+
 **网页功能首测　｜　11 项已判定 · 8 通过 · 3 失败 · 0 未验证**
 
 建议修复 3 个 P1 缺陷后再验收。按完整名称单选任务或数据集时，结果混入了同前缀的其他记录。从数据集进入任务列表后，来源条件丢失。
 
-> 本报告由一次网页功能首测脱敏整理。保留原用例、实测数量、缺陷等级及判定。任务、数据集、资源与角色均使用化名。对照表依据原记录重建，未收录内部截图、请求原文或系统地址。
-
-[下载离线 HTML](https://github.com/Lin-qa/QA-Agent-Workflow/raw/refs/heads/main/docs/reports/task-filter.html) · [返回项目首页](../../README.md)
-
-## 验收范围
+> 本报告由一次网页功能首测脱敏整理。保留原用例、实测数量、缺陷等级及判定。任务、数据集、资源与角色均使用化名。对照表依据原记录重建，未收录内部系统截图、请求原文或系统地址。
 
 - **验证范围**　操作员在任务列表展开筛选条件，输入关键词查找候选项，再选择一个完整值查询。任务编号保留手工输入。另从数据集详情进入任务列表，核对来源条件是否保留。
 

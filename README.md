@@ -6,7 +6,11 @@
 
 [项目接入指南](docs/usage.md) · [工作流 Skill](skills/qa-cycle/SKILL.md) · [Skills 调用示例](skills/qa-cycle/references/handoffs.md) · [测试知识库迭代](skills/qa-cycle/references/daily.md) · [质量交付](skills/qa-cycle/references/delivery.md)
 
-**报告样例**　[任务列表筛选与跨页跳转 · 脱敏实测报告](docs/reports/task-filter.md)　·　[下载离线 HTML](https://github.com/Lin-qa/QA-Agent-Workflow/raw/refs/heads/main/docs/reports/task-filter.html)
+## 测试报告预览
+
+[查看用例与缺陷截图](docs/reports/task-filter.md) · [阅读完整报告](docs/reports/task-filter.md#验收范围) · [下载离线 HTML](https://github.com/Lin-qa/QA-Agent-Workflow/raw/refs/heads/main/docs/reports/task-filter.html)
+
+[![报告首页与验收范围，11 项已判定，8 项通过，3 项失败](docs/reports/images/task-filter-overview.png)](https://raw.githubusercontent.com/Lin-qa/QA-Agent-Workflow/main/docs/reports/images/task-filter-overview.png)
 
 ## 核心能力
 
